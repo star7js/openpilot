@@ -16,6 +16,7 @@ from openpilot.common.swaglog import cloudlog
 from openpilot.tools.cabana.dbc.generate_dbc_json import generate_dbc_dict
 from openpilot.tools.lib.logreader import LogReader, ReadMode, save_log
 from openpilot.selfdrive.test.process_replay.migration import migrate_all
+from security import safe_command
 
 juggle_dir = os.path.dirname(os.path.realpath(__file__))
 
@@ -74,7 +75,7 @@ def start_juggler(fn=None, dbc=None, layout=None, route_or_segment_name=None, pl
     extra_args += f" --window_title \"{route_or_segment_name}{f' ({platform})' if platform is not None else ''}\""
 
   cmd = f'{PLOTJUGGLER_BIN} --buffer_size {MAX_STREAMING_BUFFER_SIZE} --plugin_folders {INSTALL_DIR}{extra_args}'
-  subprocess.call(cmd, shell=True, env=env, cwd=juggle_dir)
+  safe_command.run(subprocess.call, cmd, shell=True, env=env, cwd=juggle_dir)
 
 
 def process(can, lr):

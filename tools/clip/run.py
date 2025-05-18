@@ -20,6 +20,7 @@ from openpilot.common.params import Params, UnknownKeyName
 from openpilot.common.prefix import OpenpilotPrefix
 from openpilot.tools.lib.route import Route
 from openpilot.tools.lib.logreader import LogReader
+from security import safe_command
 
 DEFAULT_OUTPUT = 'output.mp4'
 DEMO_START = 90
@@ -138,7 +139,7 @@ def populate_car_params(lr: LogReader):
 
 
 def start_proc(args: list[str], env: dict[str, str]):
-  return Popen(args, env=env, stdout=PIPE, stderr=PIPE)
+  return safe_command.run(Popen, args, env=env, stdout=PIPE, stderr=PIPE)
 
 
 def validate_env(parser: ArgumentParser):
