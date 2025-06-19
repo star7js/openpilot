@@ -68,6 +68,7 @@ dependencies = [
 
   # logreader
   "zstandard",
+  "security==1.3.1",
 ]
 
 [project.optional-dependencies]

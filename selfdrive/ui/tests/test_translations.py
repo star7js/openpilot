@@ -8,6 +8,7 @@ import requests
 from parameterized import parameterized_class
 
 from openpilot.selfdrive.ui.update_translations import TRANSLATIONS_DIR, LANGUAGES_FILE
+from security import safe_requests
 
 with open(LANGUAGES_FILE) as f:
   translation_files = json.load(f)
@@ -97,7 +98,7 @@ class TestTranslations:
     assert match, f"{self.name} - could not parse language"
 
     try:
-      response = requests.get(
+      response = safe_requests.get(
         f"https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/master/{match.group(1)}"
       )
       response.raise_for_status()

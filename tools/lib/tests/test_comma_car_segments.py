@@ -1,9 +1,9 @@
 import pytest
-import requests
 from opendbc.car.fingerprints import MIGRATION
 from openpilot.tools.lib.comma_car_segments import get_comma_car_segments_database, get_url
 from openpilot.tools.lib.logreader import LogReader
 from openpilot.tools.lib.route import SegmentRange
+from security import safe_requests
 
 
 @pytest.mark.skip(reason="huggingface is flaky, run this test manually to check for issues")
@@ -26,7 +26,7 @@ class TestCommaCarSegments:
 
     url = get_url(sr.route_name, sr.slice)
 
-    resp = requests.get(url)
+    resp = safe_requests.get(url)
     assert resp.status_code == 200
 
     lr = LogReader(url)
