@@ -68,6 +68,7 @@ dependencies = [
 
   # logreader
   "zstandard",
+  "defusedxml==0.7.1",
 ]
 
 [project.optional-dependencies]

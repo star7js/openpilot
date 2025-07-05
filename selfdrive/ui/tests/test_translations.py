@@ -2,12 +2,12 @@ import pytest
 import json
 import os
 import re
-import xml.etree.ElementTree as ET
 import string
 import requests
 from parameterized import parameterized_class
 
 from openpilot.selfdrive.ui.update_translations import TRANSLATIONS_DIR, LANGUAGES_FILE
+import defusedxml.ElementTree
 
 with open(LANGUAGES_FILE) as f:
   translation_files = json.load(f)
@@ -53,7 +53,7 @@ class TestTranslations:
       - that translation is not empty
       - that translation format arguments are consistent
     """
-    tr_xml = ET.parse(os.path.join(TRANSLATIONS_DIR, f"{self.file}.ts"))
+    tr_xml = defusedxml.ElementTree.parse(os.path.join(TRANSLATIONS_DIR, f"{self.file}.ts"))
 
     for context in tr_xml.getroot():
       for message in context.iterfind("message"):
@@ -108,7 +108,7 @@ class TestTranslations:
 
     banned_words = {line.strip() for line in response.text.splitlines()}
 
-    for context in ET.parse(os.path.join(TRANSLATIONS_DIR, f"{self.file}.ts")).getroot():
+    for context in defusedxml.ElementTree.parse(os.path.join(TRANSLATIONS_DIR, f"{self.file}.ts")).getroot():
       for message in context.iterfind("message"):
         translation = message.find("translation")
         if translation.get("type") == "unfinished":
