@@ -3,6 +3,8 @@ import os
 from openpilot.system.hardware import TICI
 from tinygrad.tensor import Tensor
 from tinygrad.dtype import dtypes
+import fickling
+
 if TICI:
   from openpilot.selfdrive.modeld.runners.tinygrad_helpers import qcom_tensor_from_opencl_address
   os.environ['QCOM'] = '1'
@@ -10,7 +12,6 @@ else:
   os.environ['LLVM'] = '1'
 import math
 import time
-import pickle
 import ctypes
 import numpy as np
 from pathlib import Path
@@ -79,7 +80,7 @@ class ModelState:
 
     self.tensor_inputs = {k: Tensor(v, device='NPY').realize() for k,v in self.numpy_inputs.items()}
     with open(MODEL_PKL_PATH, "rb") as f:
-      self.model_run = pickle.load(f)
+      self.model_run = fickling.load(f)
 
   def run(self, buf: VisionBuf, calib: np.ndarray, transform: np.ndarray) -> tuple[np.ndarray, float]:
     self.numpy_inputs['calib'][0,:] = calib

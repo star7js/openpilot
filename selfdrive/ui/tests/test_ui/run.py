@@ -24,6 +24,7 @@ from openpilot.tools.lib.logreader import LogReader
 from openpilot.tools.lib.framereader import FrameReader
 from openpilot.tools.lib.route import Route
 from openpilot.tools.lib.cache import DEFAULT_CACHE_DIR
+import fickling
 
 UI_DELAY = 0.1 # may be slower on CI?
 TEST_ROUTE = "a2a0ccea32023010|2023-07-27--13-01-19"
@@ -277,7 +278,7 @@ def create_screenshots():
   frames_cache = f'{DEFAULT_CACHE_DIR}/ui_frames'
   if os.path.isfile(frames_cache):
     with open(frames_cache, 'rb') as f:
-      frames = pickle.load(f)
+      frames = fickling.load(f)
       road_img = frames[0]
       wide_road_img = frames[1]
       driver_img = frames[2]

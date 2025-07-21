@@ -68,6 +68,7 @@ dependencies = [
 
   # logreader
   "zstandard",
+  "fickling>=0.1.3,~=0.1.0",
 ]
 
 [project.optional-dependencies]

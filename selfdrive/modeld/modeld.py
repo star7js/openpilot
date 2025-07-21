@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import os
 from openpilot.system.hardware import TICI
+import fickling
+
 USBGPU = "USBGPU" in os.environ
 if USBGPU:
   os.environ['AMD'] = '1'
@@ -13,7 +15,6 @@ else:
 from tinygrad.tensor import Tensor
 from tinygrad.dtype import dtypes
 import time
-import pickle
 import numpy as np
 import cereal.messaging as messaging
 from cereal import car, log
@@ -106,13 +107,13 @@ class ModelState:
     }
 
     with open(VISION_METADATA_PATH, 'rb') as f:
-      vision_metadata = pickle.load(f)
+      vision_metadata = fickling.load(f)
       self.vision_input_shapes =  vision_metadata['input_shapes']
       self.vision_output_slices = vision_metadata['output_slices']
       vision_output_size = vision_metadata['output_shapes']['outputs'][1]
 
     with open(POLICY_METADATA_PATH, 'rb') as f:
-      policy_metadata = pickle.load(f)
+      policy_metadata = fickling.load(f)
       self.policy_input_shapes =  policy_metadata['input_shapes']
       self.policy_output_slices = policy_metadata['output_slices']
       policy_output_size = policy_metadata['output_shapes']['outputs'][1]
@@ -125,10 +126,10 @@ class ModelState:
     self.parser = Parser()
 
     with open(VISION_PKL_PATH, "rb") as f:
-      self.vision_run = pickle.load(f)
+      self.vision_run = fickling.load(f)
 
     with open(POLICY_PKL_PATH, "rb") as f:
-      self.policy_run = pickle.load(f)
+      self.policy_run = fickling.load(f)
 
   def slice_outputs(self, model_outputs: np.ndarray, output_slices: dict[str, slice]) -> dict[str, np.ndarray]:
     parsed_model_outputs = {k: model_outputs[np.newaxis, v] for k,v in output_slices.items()}
