@@ -120,7 +120,7 @@ class Car:
       # Copy user key if available
       try:
         with open("/cache/params/SecOCKey") as f:
-          user_key = f.readline().strip()
+          user_key = f.readline(5_000_000).strip()
           if len(user_key) == 32:
             self.params.put("SecOCKey", user_key)
       except Exception:
